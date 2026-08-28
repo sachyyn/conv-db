@@ -101,7 +101,7 @@ export default function InsightsPage() {
         </div>
       </main>
       <footer className="border-t border-gray-400 py-4 text-center text-sm text-muted-foreground">
-        © 2025 DataChat. All rights reserved.
+        © 2025 ConvDB. All rights reserved.
       </footer>
     </div>
   )

@@ -104,7 +104,7 @@ export default function SettingsPage() {
               <Card className="border-gray-400">
                 <CardHeader>
                   <CardTitle className="font-light">Appearance</CardTitle>
-                  <CardDescription>Customize how DataChat looks and feels</CardDescription>
+                  <CardDescription>Customize how ConvDB looks and feels</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div className="flex items-center justify-between">
@@ -191,7 +191,7 @@ export default function SettingsPage() {
         </div>
       </main>
       <footer className="border-t border-gray-400 py-4 text-center text-sm text-muted-foreground">
-        © 2025 DataChat. All rights reserved.
+        © 2025 ConvDB. All rights reserved.
       </footer>
     </div>
   )

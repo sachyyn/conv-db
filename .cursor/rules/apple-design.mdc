@@ -1,0 +1,130 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+
+
+### Apple Design System Guidelines
+
+**Instructions for Cursor**: Apply the following rules whenever generating, editing, or refactoring Shadcn UI components. These rules enforce Apple’s Human Interface Guidelines (HIG) for visual styling, typography, animations, and accessibility. Use them to override Shadcn’s default styles while preserving its React structure and functionality. When in doubt, reference Apple’s HIG (developer.apple.com/design/human-interface-guidelines/) for precision.
+
+#### General Rules
+1. **Design Philosophy**:
+   - Prioritize clarity, simplicity, and minimalism in all component styles.
+   - Ensure consistency across components with uniform corner radii, shadows, and spacing.
+   - Support light and dark modes with Apple’s system colors.
+
+2. **Base Styling**:
+   - Replace all Shadcn corner radii with Apple’s standard: `rounded-[8px]` for small elements (e.g., buttons), `rounded-[10px]` for larger containers (e.g., cards, modals).
+   - Apply subtle shadows: `shadow-[0_2px_6px_rgba(0,0,0,0.1)]` for flat elements, `shadow-[0_4px_12px_rgba(0,0,0,0.15)]` for elevated elements (e.g., modals).
+   - Use translucent backgrounds where applicable: `bg-white/80 backdrop-blur-md` (light mode) or `bg-gray-900/80 backdrop-blur-md` (dark mode).
+
+3. **Color Palette**:
+   - Define Apple system colors as Tailwind custom variables in `tailwind.config.js`:
+     ```js
+     module.exports = {
+       theme: {
+         extend: {
+           colors: {
+             'apple-blue': '#007AFF',
+             'apple-gray': '#8E8E93',
+             'apple-light-gray': '#D1D1D6',
+             'apple-red': '#FF3B30',
+             'apple-green': '#34C759',
+             'apple-bg-light': '#FFFFFF',
+             'apple-bg-dark': '#1C1C1E',
+           },
+         },
+       },
+     };
+     ```
+   - Use these colors exclusively: e.g., `bg-apple-blue text-white` for primary buttons, `text-apple-gray` for secondary text.
+
+4. **Typography**:
+   - Set font family to Apple’s SF Pro with fallbacks: `font-family: 'SF Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`.
+   - Apply typography scale:
+     - Large titles: `text-[34px] font-semibold leading-tight`.
+     - Headlines: `text-[17px] font-semibold`.
+     - Body: `text-[17px] font-normal`.
+     - Secondary: `text-[15px] font-normal`.
+     - Small: `text-[13px] font-normal`.
+   - Use `tracking-tight` for headings, `tracking-normal` for body text.
+
+5. **Accessibility**:
+   - Ensure touch/click targets are at least 44x44px: e.g., `p-4 min-h-[44px] min-w-[44px]`.
+   - Maintain high contrast: `text-black/87` (light mode) or `text-white/87` (dark mode) for primary text.
+
+#### Component-Specific Rules
+1. **Buttons**:
+   - Default: `bg-apple-blue text-white rounded-[8px] px-4 py-2 shadow-[0_1px_4px_rgba(0,0,0,0.1)] text-[17px] font-medium`.
+   - Hover: `hover:bg-[#3391FF] hover:scale-[1.02] transition-all duration-300 ease-in-out`.
+   - Disabled: `bg-apple-light-gray text-gray-500/50 cursor-not-allowed`.
+   - Outline Variant: `border border-apple-blue text-apple-blue bg-transparent rounded-[8px] px-4 py-2`.
+   - Example:
+     ```jsx
+     <button className="bg-apple-blue text-white rounded-[8px] px-4 py-2 shadow-[0_1px_4px_rgba(0,0,0,0.1)] hover:bg-[#3391FF] hover:scale-[1.02] transition-all duration-300 ease-in-out">
+       Click Me
+     </button>
+     ```
+
+2. **Inputs/Text Fields**:
+   - Default: `border border-apple-light-gray rounded-[8px] px-3 py-2 text-[17px] font-normal focus:border-apple-blue focus:ring-2 focus:ring-apple-blue/50 focus:ring-opacity-50`.
+   - Placeholder: `placeholder-apple-gray/60`.
+   - Dark Mode: `dark:border-gray-700 dark:bg-apple-bg-dark dark:text-white`.
+   - Example:
+     ```jsx
+     <input
+       className="border border-apple-light-gray rounded-[8px] px-3 py-2 text-[17px] font-normal focus:border-apple-blue focus:ring-2 focus:ring-apple-blue/50 dark:border-gray-700 dark:bg-apple-bg-dark dark:text-white"
+       placeholder="Enter text"
+     />
+     ```
+
+3. **Modals**:
+   - Container: `bg-white/80 dark:bg-gray-900/80 rounded-[12px] shadow-[0_4px_12px_rgba(0,0,0,0.15)] backdrop-blur-md p-6 max-w-md mx-auto`.
+   - Header: `text-[17px] font-semibold text-black/87 dark:text-white/87 border-b border-apple-light-gray pb-2`.
+   - Buttons: Align right with `space-x-2`.
+   - Example:
+     ```jsx
+     <div className="bg-white/80 dark:bg-gray-900/80 rounded-[12px] shadow-[0_4px_12px_rgba(0,0,0,0.15)] backdrop-blur-md p-6">
+       <h2 className="text-[17px] font-semibold text-black/87 dark:text-white/87 border-b border-apple-light-gray pb-2">Modal Title</h2>
+       <div className="mt-4 flex justify-end space-x-2">
+         <button className="bg-apple-blue text-white rounded-[8px] px-4 py-2">Save</button>
+       </div>
+     </div>
+     ```
+
+4. **Navigation Bars**:
+   - Default: `bg-white/80 dark:bg-gray-900/80 backdrop-blur-md h-[44px] flex items-center px-4 border-b border-apple-light-gray`.
+   - Title: `text-[34px] font-semibold text-black/87 dark:text-white/87`.
+   - Example:
+     ```jsx
+     <nav className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-md h-[44px] flex items-center px-4 border-b border-apple-light-gray">
+       <h1 className="text-[34px] font-semibold text-black/87 dark:text-white/87">App Name</h1>
+     </nav>
+     ```
+
+5. **Cards**:
+   - Default: `bg-apple-bg-light dark:bg-apple-bg-dark rounded-[10px] shadow-[0_2px_6px_rgba(0,0,0,0.1)] p-4 hover:shadow-[0_4px_8px_rgba(0,0,0,0.12)] transition-shadow duration-300`.
+   - Example:
+     ```jsx
+     <div className="bg-apple-bg-light dark:bg-apple-bg-dark rounded-[10px] shadow-[0_2px_6px_rgba(0,0,0,0.1)] p-4 hover:shadow-[0_4px_8px_rgba(0,0,0,0.12)] transition-shadow duration-300">
+       Card Content
+     </div>
+     ```
+
+6. **Switches**:
+   - Default: `relative w-[51px] h-[31px] bg-apple-light-gray dark:bg-gray-700 rounded-[10px] transition-colors duration-300` with a `span` for the knob: `absolute w-[27px] h-[27px] bg-white rounded-full top-[2px] left-[2px] transition-transform duration-300 ease-in-out`.
+   - Checked: `bg-apple-green translate-x-[20px]`.
+   - Example:
+     ```jsx
+     <label className="relative inline-block w-[51px] h-[31px]">
+       <input type="checkbox" className="opacity-0 w-0 h-0" />
+       <span className="absolute inset-0 bg-apple-light-gray dark:bg-gray-700 rounded-[10px] transition-colors duration-300 peer-checked:bg-apple-green" />
+       <span className="absolute w-[27px] h-[27px] bg-white rounded-full top-[2px] left-[2px] transition-transform duration-300 ease-in-out peer-checked:translate-x-[20px]" />
+     </label>
+     ```
+
+#### Animation Rules
+- Apply Apple’s easing curve to all transitions: `transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1)]`.
+- Example usage: `hover:scale-[1.02]`, `focus:ring-2 focus:ring-offset-2`.

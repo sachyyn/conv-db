@@ -1,12 +1,12 @@
 import { SignIn } from "@clerk/nextjs"
-import { Database } from "lucide-react"
+import { Logo } from "@/components/logo"
 
 export default function SignInPage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background">
       <div className="mb-8 flex items-center space-x-2">
-        <Database className="h-8 w-8 text-cognign-blue" />
-        <span className="text-2xl font-light">DataChat</span>
+        <Logo width={32} height={32} className="text-cognign-blue" />
+        <span className="text-2xl font-light">ConvDB</span>
       </div>
       <SignIn
         appearance={{

@@ -37,7 +37,7 @@ export default function SupportPage() {
                 <CardDescription>Browse our frequently asked questions</CardDescription>
               </CardHeader>
               <CardContent>
-                <p className="mb-4 text-sm text-muted-foreground">Find answers to common questions about DataChat</p>
+                <p className="mb-4 text-sm text-muted-foreground">Find answers to common questions about ConvDB</p>
                 <Button variant="outline" className="w-full border-gray-400">
                   View FAQ
                 </Button>
@@ -54,7 +54,7 @@ export default function SupportPage() {
               </CardHeader>
               <CardContent>
                 <p className="mb-4 text-sm text-muted-foreground">
-                  Learn how to use DataChat with our comprehensive guides
+                  Learn how to use ConvDB with our comprehensive guides
                 </p>
                 <Button variant="outline" className="w-full border-gray-400">
                   Read Docs
@@ -147,7 +147,7 @@ export default function SupportPage() {
         </div>
       </main>
       <footer className="border-t border-gray-400 py-4 text-center text-sm text-muted-foreground">
-        © 2025 DataChat. All rights reserved.
+        © 2025 ConvDB. All rights reserved.
       </footer>
     </div>
   )

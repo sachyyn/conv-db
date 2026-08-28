@@ -52,7 +52,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
               </>
             ) : (
               <>
-                <AvatarImage src="/placeholder.svg?height=32&width=32" alt="DataChat" />
+                <AvatarImage src="/placeholder.svg?height=32&width=32" alt="ConvDB" />
                 <AvatarFallback className="bg-cognign-red text-white">DC</AvatarFallback>
               </>
             )}

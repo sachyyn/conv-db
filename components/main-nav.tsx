@@ -2,8 +2,8 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Database } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Logo } from "@/components/logo"
 
 export function MainNav() {
   const pathname = usePathname()
@@ -34,8 +34,8 @@ export function MainNav() {
   return (
     <div className="mr-4 flex items-center">
       <Link href="/" className="mr-6 flex items-center space-x-2">
-        <Database className="h-6 w-6 text-cognign-blue" />
-        <span className="text-xl font-light">DataChat</span>
+        <Logo width={24} height={24} className="text-cognign-blue" />
+        <span className="text-xl font-light">ConvDB</span>
       </Link>
       <nav className="flex items-center space-x-6">
         {navItems.map((item) => (
